@@ -1,5 +1,5 @@
 /* Pustaka Raya service worker. Menyimpan kerangka aplikasi dan katalog bawaan; data lain diambil langsung dari sumbernya. */
-const VERSION = 'pustakaraya-v2';
+const VERSION = 'pustakaraya-v3';
 const SHELL = ['./', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
