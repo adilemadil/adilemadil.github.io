@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-build="20261223.2231">
+<html lang="id" data-build="20261223.2252">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -700,8 +700,8 @@ function buku(l, s) { // satu baris katalog menjadi satu buku
   if (c === "e") { // peladen aslinya sudah tidak menyimpan berkasnya: pakai salinan di Internet Archive, atau halaman bukunya di Annibuku
     const [lv, k] = (f[9] || "").split("/"), x = (f[10] || "").match(/^(\d+)\/(.+)$/), t = x && `${BIA[x[1]]}/${x[2].split("/").map(encodeURIComponent).join("/")}`, an = f[11] ? "https://annibuku.com/bse/buku-" + f[11] : "", sa = f[12] ? `https://cdn.annibuku.com/uploads/cover/${f[12]}_sm.jpg` : "", files = [];
     if (t) files.push({ f: "PDF", u: `https://archive.org/download/${t}.pdf` }); if (an) files.push({ f: "PDF", n: "di Annibuku", u: an });
-    const u = t ? "https://archive.org/details/" + t : an;
-    return { ...o, src: "bse", level: lv ? lv + (k ? ", kelas " + k : "") : "", cover: t ? `https://archive.org/download/${t}/page/n0_w200.jpg` : sa, _cv: sa, free: true, files, read: t ? u : "", page: u, srcName: t ? "Internet Archive" : "Annibuku", lic: { t: "Buku Sekolah Elektronik, dibagikan gratis untuk umum oleh pemerintah" } };
+    const u = t ? "https://archive.org/details/" + t : an, lihat = t && !x[2].includes("/"); // berkas di dalam subfolder tidak punya pratinjau
+    return { ...o, src: "bse", level: lv ? lv + (k ? ", kelas " + k : "") : "", cover: lihat ? `https://archive.org/download/${t.replace(/%26/g, "&")}/page/n0_w200.jpg` : sa, _cv: sa, free: true, files, read: lihat ? u : "", page: u, srcName: t ? "Internet Archive" : "Annibuku", lic: { t: "Buku Sekolah Elektronik, dibagikan gratis untuk umum oleh pemerintah" } };
   }
   const [lv, k] = (f[9] || "").split("/"), nt = (f[10] || "").match(/^bukunonteks\/pusbuk\/(.+)\.pdf$/i);
   const b = mapSibi({ title, slug: id, writer: f[2], publisher: f[7], isbn: f[6], level: lv, class: k, language: lang === "en" ? "inggris" : lang === "ar" ? "arab" : "", attachment: f[10] ? SC + "pdf/" + f[10] : "", image: nt ? `${SC}image/covernonteks/coverpusbuk/${nt[1]}_Cover.png` : "" }, k ? "teks" : "nonteks");
@@ -926,7 +926,7 @@ function score(b, p, t, n) {
     const judul = x => !x ? 0 : x === n ? 4 : x.startsWith(n + " ") ? 2.2 : (" " + x + " ").includes(" " + n + " ") ? 1.4 : x.startsWith(n) ? 1.2 : x.includes(n) ? .7 : 0;
     s += 6 * c / t.length + Math.max((h === t.length ? 1.5 : 0) + Math.max(J === n && T !== n ? 3.7 : 0, judul(T), judul(X)), !A.includes(n) ? 0 : b.authors.some(x => { x = norm(x); return x === n || x.split(" ").length <= 4 && (" " + x + " ").includes(" " + n + " "); }) ? 3 : 1);
   }
-  return s + 1.6 / (1 + b._i * .14) + (b.free ? .45 : 0) + (b.cover ? .35 : 0) + (p.b && b.lang === p.b ? .5 : 0) + (!p.b && b.lang === "id" ? .3 : 0) + (b._lat || 0) - (b.src === "bse" && !(p.g && G[p.g].only) ? p.q ? .7 : 1.1 : 0) + Math.min(.8, Math.log10((b.editions || 1)) * .35) + Math.min(2.2, Math.log10(1 + (b.pembaca || 0)) * .45);
+  return s + 1.6 / (1 + b._i * .14) + (b.free ? .45 : 0) + (b.cover ? .35 : 0) + (p.b && b.lang === p.b ? .5 : 0) + (!p.b && b.lang === "id" ? .3 : 0) + (b._lat || 0) - (b.src === "bse" && !(p.g && G[p.g].only) ? p.q ? .7 : 1.1 : b.src === "wb" ? .8 : 0) + Math.min(.8, Math.log10((b.editions || 1)) * .35) + Math.min(2.2, Math.log10(1 + (b.pembaca || 0)) * .45);
 }
 const dkey = b => norm(b.title.split(/\s*[:;]\s*/)[0]) + "|" + (norm(b.authors[0] || "").split(" ").pop() || "") + "|";
 const segarKartu = b => { if (b.cover) pasang(b, b.cover); const li = $(`.it[data-r="${CSS.escape(ref(b))}"] .tagrow`); if (li) li.innerHTML = tag(b) + jenis(b); };
@@ -946,7 +946,7 @@ async function pull(me, k, pg) {
     for (const x of r.items) {
       if (!x || !x.title) continue; if (me.p.a && !(x.free && unduh(x))) continue; x._i = i++; const b = keep(x), dk = dkey(b), o = kembar(me, b, dk);
       if (o) {
-        if (o === b) { segarKartu(b); continue; } const lebih = b.free && (!o.free || (unduh(b) && !unduh(o))), ol = b.src === "ol" && !b.lok && /^(ol|pop|kid)$/.test(o.src) && o.lok && !o.free; // catatan langsung Open Library lebih lengkap daripada daftar bawaan
+        if (o === b) { segarKartu(b); continue; } const lebih = b.free && (!o.free || (unduh(b) && !unduh(o))), ol = b.src === "ol" && !b.lok && !o.free && (/^(ol|pop|kid)$/.test(o.src) && o.lok || o.src === "ol" && b.pembaca > 50 + 10 * (o.pembaca || 0)); // catatan langsung Open Library lebih lengkap daripada daftar bawaan; dari dua catatan kembar, pilih yang jauh lebih banyak dibaca
         if (lebih || ol) { if (o.cover && (ol || !b.cover)) b.cover = o.cover; for (const k of ["isbn", "publisher", "year", "pages"]) if (!b[k] && !lebih) b[k] = o[k]; swap(me, o, b); catat(me, b, dk); me.any.set(dk, b); me.refs.set(ref(o), b); }
         else if (!o.cover && b.cover) pasang(o, b.cover); continue;
       }
@@ -958,7 +958,7 @@ async function pull(me, k, pg) {
   const utama = Object.entries(me.st).every(([n, x]) => x.s !== "load" || !(n === "ol" || SRC[n].lok)), lama = Date.now() - me.t0;
   if (!busy || (pg === 1 ? me.first || utama || lama > 1200 : lama > 3000)) flush(me); stat(me);
 }
-function swap(me, o, b) { const i = me.shown.indexOf(o), j = me.wait.indexOf(o); b._s = o._s + .4; if (j > -1) me.wait[j] = b; if (i > -1) { me.shown[i] = b; const el = $(`.it[data-r="${CSS.escape(ref(o))}"]`); if (el) el.outerHTML = item(b); } }
+function swap(me, o, b) { const i = me.shown.indexOf(o), j = me.wait.indexOf(o); b._s = Math.max(o._s + .4, score(b, me.p, me.t, me.n)); if (j > -1) me.wait[j] = b; if (i > -1) { me.shown[i] = b; const el = $(`.it[data-r="${CSS.escape(ref(o))}"]`); if (el) el.outerHTML = item(b); } }
 function susun(l, bs) { // kartu yang sudah tampil hanya dipindah, jadi sampulnya tidak dimuat ulang
   const ada = new Map($$(".it[data-r]", l).map(x => [x.dataset.r, x])), t = document.createElement("template"); t.innerHTML = bs.filter(b => !ada.has(ref(b))).map(item).join("");
   for (const x of t.content.children) ada.set(x.dataset.r, x); l.replaceChildren(...bs.map(b => ada.get(ref(b))).filter(Boolean));
