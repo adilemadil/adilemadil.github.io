@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>App4everyone! · Aplikasi saku untuk nakes</title>
-<meta name="description" content="Kumpulan aplikasi saku gratis buatan dr. Muhammad Adil: SakuIGD, SigapTrauma, OrthoKlas, dan Mini Pocket. Tanpa iklan, tanpa login, bisa dipakai offline.">
+<meta name="description" content="Kumpulan aplikasi saku gratis buatan dr. Muhammad Adil: SakuIGD, SigapTrauma, OrthoKlas, Mini Pocket, dan SiapTPA. Tanpa iklan, tanpa login, bisa dipakai offline.">
 <meta name="theme-color" content="#f3f2ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://adilemadil.github.io/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adilemadil.github.io/">
 <meta property="og:title" content="App4everyone! · Aplikasi saku untuk nakes">
-<meta property="og:description" content="SakuIGD, SigapTrauma, OrthoKlas, dan Mini Pocket. Gratis, tanpa iklan, tanpa login, bisa offline.">
+<meta property="og:description" content="SakuIGD, SigapTrauma, OrthoKlas, Mini Pocket, dan SiapTPA. Gratis, tanpa iklan, tanpa login, bisa offline.">
 <meta property="og:image" content="https://adilemadil.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,14 +25,14 @@
 :root{
   --bg:#f3f2ef; --card:#ffffff; --ink:#1b1d21; --muted:#5d6169; --line:#e3e1dc;
   --chip:#f1efeb; --focus:#2f5fd0;
-  --igd:#c0272d; --sigap:#0f766e; --klas:#0b6b78; --mini:#3b4cca;
+  --igd:#c0272d; --sigap:#0f766e; --klas:#0b6b78; --mini:#3b4cca; --tpa:#b0125f;
   --font:"IBM Plex Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
   :root{ --bg:#111316; --card:#1a1d21; --ink:#eceef0; --muted:#a2a7ae; --line:#2a2e34; --chip:#23272c; --focus:#8fb0ff;
-         --igd:#ef5a5f; --sigap:#2dd4bf; --klas:#3bb3c1; --mini:#8b97ff; }
+         --igd:#ef5a5f; --sigap:#2dd4bf; --klas:#3bb3c1; --mini:#8b97ff; --tpa:#ff7ab8; }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -150,6 +150,18 @@ footer p{margin:4px 0}
         <ul class="tags"><li>TOEFL ITP</li><li>PPDS</li><li>Beasiswa</li></ul>
       </div>
       <p class="tm">TOEFL and TOEFL ITP are registered trademarks of ETS. This product is not endorsed or approved by ETS.</p>
+    </article>
+
+    <article class="app" style="--accent:var(--tpa)">
+      <img src="siaptpa/icon-192.png" alt="" width="72" height="72">
+      <h3>SiapTPA</h3>
+      <p class="sub">Latihan Tes Potensi Akademik</p>
+      <p class="desc">Mau daftar PPDS atau beasiswa dan harus tes TPA? Kerjakan evaluasi 40 soal, lihat jenis mana yang masih lemah, lalu latih 10 soal sekali jalan. Ada 20 jenis soal dengan pembahasan dan simulasi 250 soal.</p>
+      <div class="row">
+        <a class="btn" href="siaptpa/">Buka SiapTPA</a>
+        <ul class="tags"><li>TPA</li><li>PPDS</li><li>Beasiswa</li></ul>
+      </div>
+      <p class="tm">Bukan produk resmi Bappenas atau penyelenggara TPA mana pun.</p>
     </article>
 
   </div>
