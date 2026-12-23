@@ -1,0 +1,51 @@
+{
+  "id": "./",
+  "name": "Pustaka Raya",
+  "short_name": "Pustaka Raya",
+  "description": "Cari buku berbahasa Indonesia, Inggris, dan Arab dari semua genre. Unduh yang akses terbuka, temukan toko untuk yang berbayar.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e4b3c",
+  "theme_color": "#0e4b3c",
+  "categories": [
+    "books",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Buku Indonesia gratis",
+      "url": "./#/cari?b=id&a=1"
+    },
+    {
+      "name": "Buku Arab gratis",
+      "url": "./#/cari?b=ar&a=1"
+    },
+    {
+      "name": "Rak saya",
+      "url": "./#/rak"
+    }
+  ]
+}
